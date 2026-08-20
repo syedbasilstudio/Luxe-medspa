@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxe4you | Korean Skin Clinic &amp; Advanced Aesthetics Sheffield</title>
+<meta name="description" content="Luxe4you is a Korean skincare and advanced aesthetics clinic in Sheffield, offering facials, advanced skincare, vitamin treatments and aesthetic services.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --plum-950:#2a1228;
+  --plum-900:#3a1836;
+  --plum-800:#4a1f45;
+  --plum-700:#5e2b58;
+  --gold-500:#c6a25f;
+  --gold-400:#d4b57a;
+  --gold-300:#e3cd9c;
+  --ivory:#faf5ee;
+  --nude:#f2e4d6;
+  --charcoal:#231b22;
+  --warm-grey:#8d7c86;
+  --white:#ffffff;
+  --line: rgba(198,162,95,0.28);
+  --shadow-soft: 0 10px 35px rgba(20,10,20,0.08);
+  --shadow-lift: 0 20px 60px rgba(20,10,20,0.14);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --serif: 'Cormorant Garamond', serif;
+  --sans: 'Plus Jakarta Sans', sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+body{
+  font-family:var(--sans);
+  color:var(--charcoal);
+  background:var(--ivory);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%; display:block;}
+a{text-decoration:none; color:inherit;}
+button{font-family:inherit; cursor:pointer; border:none; background:none;}
+ul{list-style:none;}
+.container{max-width:1240px; margin:0 auto; padding:0 24px;}
+h1,h2,h3,h4{font-family:var(--serif); font-weight:500; line-height:1.05; letter-spacing:-0.01em;}
+.eyebrow{
+  font-family:var(--sans); font-size:11px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold-500);
+}
+.eyebrow.on-dark{color:var(--gold-300);}
+.section{padding:120px 0;}
+@media (max-width:768px){.section{padding:72px 0;}}
+.section-dark{background:var(--plum-900); color:var(--ivory);}
+.section-dark h1,.section-dark h2,.section-dark h3{color:var(--ivory);}
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:16px 34px; border-radius:100px; font-size:13px; font-weight:600;
+  letter-spacing:0.06em; text-transform:uppercase; transition:all .45s var(--ease);
+  white-space:nowrap;
+}
+.btn-primary{background:var(--plum-800); color:var(--ivory); box-shadow:var(--shadow-soft);}
+.btn-primary:hover{background:var(--plum-950); transform:translateY(-2px); box-shadow:var(--shadow-lift);}
+.btn-gold{background:linear-gradient(120deg, var(--gold-400), var(--gold-500)); color:var(--plum-950);}
+.btn-gold:hover{transform:translateY(-2px); box-shadow:0 14px 40px rgba(198,162,95,0.35);}
+.btn-outline{border:1px solid var(--line); color:inherit;}
+.btn-outline:hover{border-color:var(--gold-500); background:rgba(198,162,95,0.08);}
+.btn-outline.on-dark{border-color:rgba(227,205,156,0.35); color:var(--ivory);}
+.btn-outline.on-dark:hover{border-color:var(--gold-300); background:rgba(227,205,156,0.08);}
+
+/* reveal-on-scroll */
+.reveal{opacity:0; transform:translateY(28px); transition:opacity .9s var(--ease), transform .9s var(--ease);}
+.reveal.is-visible{opacity:1; transform:translateY(0);}
+.stagger > *{transition-delay:calc(var(--i, 0) * 90ms);}
+
+/* ============ PRELOADER ============ */
+#preloader{
+  position:fixed; inset:0; z-index:9999; background:var(--plum-950);
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  transition: transform 1.1s var(--ease), opacity .8s ease;
+  overflow:hidden;
+}
+#preloader::before{
+  content:''; position:absolute; inset:-20%; opacity:.5;
+  background: radial-gradient(circle at 30% 30%, rgba(198,162,95,0.10), transparent 55%),
+              radial-gradient(circle at 75% 70%, rgba(94,43,88,0.55), transparent 60%);
+  animation: silkDrift 9s ease-in-out infinite alternate;
+}
+@keyframes silkDrift{ from{transform:translate(-2%,-1%) scale(1);} to{transform:translate(2%,2%) scale(1.06);} }
+#preloader.hide{ transform:translateY(-100%); opacity:0.98; pointer-events:none; }
+.preload-mark{
+  font-family:var(--serif); font-style:italic; font-weight:500; font-size:clamp(38px,7vw,64px);
+  color:var(--ivory); letter-spacing:0.01em; opacity:0; transform:translateY(10px) scale(0.96);
+  animation: markIn .9s var(--ease) .15s forwards; position:relative; z-index:2;
+}
+.preload-mark span{color:var(--gold-300);}
+.preload-rule{
+  width:0; height:1px; background:var(--gold-400); margin:18px auto 0; position:relative; z-index:2;
+  animation: ruleIn .6s var(--ease) .55s forwards;
+}
+@keyframes ruleIn{ to{width:120px;} }
+@keyframes markIn{ to{opacity:1; transform:translateY(0) scale(1);} }
+.preload-sub{
+  margin-top:16px; font-size:11px; letter-spacing:0.32em; text-transform:uppercase; color:var(--gold-300);
+  opacity:0; position:relative; z-index:2; animation: subIn .7s ease .85s forwards;
+}
+@keyframes subIn{ to{opacity:.85;} }
+
+/* ============ HEADER ============ */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  padding:22px 0; transition: all .5s var(--ease);
+}
+header .container{display:flex; align-items:center; justify-content:space-between;}
+header.scrolled{
+  padding:14px 0; background:rgba(250,245,238,0.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line); box-shadow:0 4px 30px rgba(20,10,20,0.05);
+}
+.logo{font-family:var(--serif); font-style:italic; font-weight:500; font-size:26px; color:var(--plum-900); letter-spacing:0.01em; display:flex; align-items:baseline; gap:2px;}
+header.scrolled .logo{color:var(--plum-900);}
+:root .logo{color:var(--ivory);}
+header:not(.scrolled) .logo{color:var(--ivory);}
+.logo .num{color:var(--gold-500); font-style:normal; font-size:0.6em; vertical-align:super;}
+nav.main-nav{display:flex; gap:38px;}
+nav.main-nav a{
+  font-size:12.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--ivory);
+  position:relative; padding-bottom:4px; transition:color .3s ease;
+}
+header.scrolled nav.main-nav a{color:var(--charcoal);}
+nav.main-nav a::after{
+  content:''; position:absolute; left:0; bottom:0; height:1px; width:0; background:var(--gold-500); transition:width .35s var(--ease);
+}
+nav.main-nav a:hover::after{width:100%;}
+.header-cta{display:flex; align-items:center; gap:18px;}
+.header-cta .btn{padding:13px 26px; font-size:11.5px;}
+header:not(.scrolled) .btn-outline{border-color:rgba(255,255,255,0.4); color:var(--ivory);}
+.burger{display:none; width:26px; height:18px; position:relative; flex-direction:column; justify-content:space-between;}
+.burger span{display:block; height:1px; width:100%; background:var(--ivory); transition:all .35s var(--ease);}
+header.scrolled .burger span{background:var(--charcoal);}
+@media (max-width:920px){
+  nav.main-nav{display:none;}
+  .header-cta .btn-outline{display:none;}
+  .burger{display:flex;}
+}
+
+/* mobile menu */
+#mobile-menu{
+  position:fixed; inset:0; z-index:1500; background:var(--plum-950);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px;
+  transform:translateY(-100%); transition:transform .55s var(--ease); opacity:0;
+}
+#mobile-menu.open{transform:translateY(0); opacity:1;}
+#mobile-menu a{font-family:var(--serif); font-size:30px; color:var(--ivory);}
+#mobile-menu .close-btn{position:absolute; top:26px; right:24px; color:var(--gold-300); font-size:13px; letter-spacing:0.15em; text-transform:uppercase;}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100svh; position:relative; display:flex; align-items:flex-end;
+  background: linear-gradient(180deg, rgba(42,18,40,0.55), rgba(42,18,40,0.88)), var(--hero-img, radial-gradient(120% 100% at 30% 0%, #5e2b58, #2a1228 70%));
+  background-size:cover; background-position:center;
+  color:var(--ivory); padding-bottom:110px;
+}
+.hero-texture{position:absolute; inset:0; opacity:.35; background:
+   radial-gradient(600px 400px at 15% 20%, rgba(212,181,122,0.18), transparent 60%),
+   radial-gradient(500px 500px at 85% 30%, rgba(94,43,88,0.4), transparent 65%);
+}
+.hero-inner{position:relative; z-index:2; max-width:760px;}
+.hero .eyebrow{margin-bottom:22px; display:block;}
+.hero h1{font-size:clamp(42px, 7.4vw, 92px); font-weight:500; margin-bottom:22px;}
+.hero .sub{font-family:var(--serif); font-style:italic; font-size:clamp(18px,2.4vw,24px); color:var(--gold-300); margin-bottom:18px; font-weight:400;}
+.hero p.body-text{font-size:16px; line-height:1.7; color:rgba(250,245,238,0.82); max-width:520px; margin-bottom:38px;}
+.hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+.scroll-cue{
+  position:absolute; bottom:34px; left:24px; z-index:2; display:flex; align-items:center; gap:10px;
+  font-size:10.5px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(250,245,238,0.65);
+}
+.scroll-cue .line{width:34px; height:1px; background:rgba(250,245,238,0.5); position:relative; overflow:hidden;}
+.scroll-cue .line::after{content:''; position:absolute; left:-100%; top:0; bottom:0; width:100%; background:var(--gold-400); animation:cueSlide 2.4s ease-in-out infinite;}
+@keyframes cueSlide{ 50%{left:100%;} 100%{left:100%;} }
+
+/* ============ TRUST STRIP ============ */
+.trust-strip{background:var(--charcoal); color:var(--nude); padding:22px 0; overflow-x:auto;}
+.trust-strip .container{display:flex; align-items:center; gap:0; justify-content:space-between; min-width:600px;}
+.trust-strip .item{font-size:11.5px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(242,228,214,0.75); padding:0 22px; white-space:nowrap; position:relative;}
+.trust-strip .item:not(:last-child)::after{content:''; position:absolute; right:0; top:50%; transform:translateY(-50%); height:14px; width:1px; background:rgba(198,162,95,0.4);}
+
+/* ============ BRAND STORY ============ */
+.story{display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;}
+@media (max-width:900px){.story{grid-template-columns:1fr; gap:44px;}}
+.story-media{
+  aspect-ratio:4/5; border-radius:20px; overflow:hidden; position:relative;
+  background: linear-gradient(150deg, var(--plum-800), var(--plum-950) 70%);
+}
+.story-media .grain{position:absolute; inset:0; background:
+  radial-gradient(circle at 30% 20%, rgba(212,181,122,0.28), transparent 55%),
+  radial-gradient(circle at 75% 80%, rgba(94,43,88,0.5), transparent 60%);}
+.story-media .caption{position:absolute; bottom:22px; left:22px; right:22px; font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(250,245,238,0.7);}
+.story h2{font-size:clamp(30px,4vw,46px); margin:18px 0 22px; color:var(--plum-900);}
+.story p{font-size:16px; line-height:1.8; color:var(--warm-grey); margin-bottom:14px; max-width:480px;}
+
+/* ============ EXPERIENCE (dark pillars) ============ */
+.experience-head{text-align:center; max-width:640px; margin:0 auto 64px;}
+.experience-head h2{font-size:clamp(30px,4.4vw,48px);}
+.pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(227,205,156,0.14); border-radius:20px; overflow:hidden;}
+@media (max-width:800px){.pillars{grid-template-columns:1fr;}}
+.pillar{background:var(--plum-900); padding:52px 40px;}
+.pillar .num{font-family:var(--serif); font-size:64px; color:var(--gold-500); opacity:.55; line-height:1; margin-bottom:18px;}
+.pillar h3{font-size:26px; color:var(--ivory); margin-bottom:12px;}
+.pillar p{color:rgba(250,245,238,0.7); font-size:15px; line-height:1.7;}
+
+/* ============ TREATMENTS ============ */
+.treat-head{text-align:center; max-width:600px; margin:0 auto 50px;}
+.tabs{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:56px;}
+.tab-btn{
+  padding:12px 24px; border:1px solid var(--line); border-radius:100px; font-size:12px; font-weight:600;
+  letter-spacing:0.05em; text-transform:uppercase; color:var(--warm-grey); transition:all .35s var(--ease);
+}
+.tab-btn.active, .tab-btn:hover{background:var(--plum-900); color:var(--ivory); border-color:var(--plum-900);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+.explorer{display:grid; grid-template-columns:0.9fr 1.1fr; gap:0; border-radius:20px; overflow:hidden; box-shadow:var(--shadow-soft);}
+@media (max-width:860px){.explorer{grid-template-columns:1fr;}}
+.explorer-media{
+  min-height:420px; position:relative; background:linear-gradient(155deg, var(--nude), #e6d2bb 60%);
+  display:flex; align-items:flex-end; padding:30px;
+}
+.explorer-media .tag{font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--plum-800); background:rgba(255,255,255,0.75); padding:8px 16px; border-radius:100px;}
+.explorer-list{background:var(--white); padding:10px 0;}
+.treat-row{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:22px 34px; border-bottom:1px solid rgba(198,162,95,0.14); cursor:pointer; transition:background .3s ease;
+}
+.treat-row:last-child{border-bottom:none;}
+.treat-row:hover{background:var(--ivory);}
+.treat-row .t-name{font-family:var(--serif); font-size:20px; color:var(--plum-900);}
+.treat-row .t-desc{font-size:13px; color:var(--warm-grey); margin-top:4px; max-width:340px;}
+.treat-row .arrow{color:var(--gold-500); font-size:20px; transition:transform .35s var(--ease); flex-shrink:0;}
+.treat-row:hover .arrow{transform:translateX(6px);}
+
+/* ============ PRICING ============ */
+.pricing-box{
+  background:linear-gradient(135deg, var(--nude), var(--ivory)); border:1px solid var(--line); border-radius:24px;
+  padding:64px 48px; text-align:center; max-width:760px; margin:0 auto;
+}
+.pricing-box h2{font-size:clamp(28px,3.8vw,40px); color:var(--plum-900); margin-bottom:16px;}
+.pricing-box p{color:var(--warm-grey); font-size:15.5px; max-width:460px; margin:0 auto 30px; line-height:1.7;}
+
+/* ============ GLASS SKIN FEATURE (signature) ============ */
+.glass-feature{position:relative; border-radius:26px; overflow:hidden; padding:100px 40px; text-align:center;
+  background: radial-gradient(ellipse at 50% 0%, var(--plum-800), var(--plum-950) 70%); color:var(--ivory);
+}
+.glass-feature::before{
+  content:''; position:absolute; top:0; left:-40%; width:40%; height:100%;
+  background:linear-gradient(100deg, transparent, rgba(227,205,156,0.14), transparent);
+  animation: sweep 6s ease-in-out infinite;
+}
+@keyframes sweep{ 0%{left:-40%;} 55%{left:110%;} 100%{left:110%;} }
+.glass-feature h2{font-size:clamp(30px,5vw,52px); position:relative; z-index:2; margin:16px auto 20px; max-width:680px;}
+.glass-feature p{position:relative; z-index:2; max-width:520px; margin:0 auto 46px; color:rgba(250,245,238,0.78); line-height:1.8;}
+.principles{display:flex; gap:60px; justify-content:center; flex-wrap:wrap; position:relative; z-index:2;}
+.principle{font-family:var(--serif); font-style:italic; font-size:22px; color:var(--gold-300); position:relative; padding-bottom:14px;}
+.principle::after{content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:26px; height:1px; background:var(--gold-500);}
+
+/* ============ ADVANCED AESTHETICS ============ */
+.aa-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center;}
+@media (max-width:900px){.aa-grid{grid-template-columns:1fr;}}
+.aa-list li{padding:16px 0; border-bottom:1px solid rgba(227,205,156,0.16); font-size:16px; color:rgba(250,245,238,0.85); display:flex; gap:14px; align-items:baseline;}
+.aa-list li::before{content:'—'; color:var(--gold-500);}
+
+/* ============ CONSULTATION CTA ============ */
+.consult{text-align:center; max-width:640px; margin:0 auto;}
+.consult h2{font-size:clamp(30px,4.6vw,50px); color:var(--plum-900); margin:16px 0 18px;}
+.consult p{color:var(--warm-grey); font-size:16px; line-height:1.8; margin-bottom:34px;}
+.consult .ctas{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+
+/* ============ GALLERY / TESTIMONIALS PLACEHOLDERS ============ */
+.placeholder-block{
+  border:1px dashed var(--line); border-radius:22px; padding:80px 30px; text-align:center;
+  background:repeating-linear-gradient(135deg, rgba(198,162,95,0.04) 0 12px, transparent 12px 24px);
+}
+.placeholder-block .mark{font-family:var(--serif); font-style:italic; color:var(--gold-500); font-size:13px; letter-spacing:0.05em; margin-bottom:14px; display:block;}
+.placeholder-block h3{font-size:clamp(22px,3vw,30px); color:var(--plum-900); margin-bottom:10px;}
+.placeholder-block p{color:var(--warm-grey); font-size:14.5px;}
+
+/* ============ WHY LUXE4YOU ============ */
+.why-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px;}
+@media (max-width:860px){.why-grid{grid-template-columns:1fr;}}
+.why-item{padding:30px 0; border-top:1px solid var(--line);}
+.why-item:last-child{border-bottom:1px solid var(--line);}
+.why-item .row{display:flex; gap:24px; align-items:baseline;}
+.why-item .num{font-family:var(--serif); font-size:15px; color:var(--gold-500);}
+.why-item h3{font-size:20px; color:var(--plum-900); margin-bottom:6px;}
+.why-item p{color:var(--warm-grey); font-size:14.5px; line-height:1.6;}
+.why-media{border-radius:20px; background:linear-gradient(160deg, var(--nude), #e9d7bf); min-height:420px; position:relative; overflow:hidden;}
+.why-media::after{content:''; position:absolute; inset:0; background:radial-gradient(circle at 70% 30%, rgba(198,162,95,0.25), transparent 60%);}
+
+/* ============ JOURNEY ============ */
+.journey{display:grid; grid-template-columns:repeat(4,1fr); gap:0;}
+@media (max-width:860px){.journey{grid-template-columns:1fr 1fr;}}
+@media (max-width:520px){.journey{grid-template-columns:1fr;}}
+.j-step{padding:0 24px 0 0; position:relative;}
+.j-step:not(:last-child)::after{content:''; position:absolute; top:12px; right:0; width:60%; height:1px; background:var(--line);}
+@media (max-width:860px){.j-step:not(:last-child)::after{display:none;}}
+.j-step .num{font-family:var(--serif); font-style:italic; color:var(--gold-500); font-size:14px; display:block; margin-bottom:14px;}
+.j-step h3{font-size:19px; color:var(--plum-900); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.03em; font-family:var(--sans); font-weight:700;}
+.j-step p{font-size:14px; color:var(--warm-grey); line-height:1.6;}
+
+/* ============ FINAL CONTACT ============ */
+.final-contact{text-align:center;}
+.final-contact h2{font-size:clamp(34px,6vw,64px); margin:16px 0 18px;}
+.final-contact p{color:rgba(250,245,238,0.8); font-size:16px; margin-bottom:36px;}
+.final-contact .ctas{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:40px;}
+.final-contact .loc{font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-300);}
+
+/* ============ FAQ ============ */
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{
+  width:100%; display:flex; justify-content:space-between; align-items:center; padding:26px 0; text-align:left;
+  font-family:var(--serif); font-size:20px; color:var(--plum-900);
+}
+.faq-q .plus{font-size:22px; color:var(--gold-500); transition:transform .35s var(--ease); font-family:var(--sans); font-weight:300;}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);}
+.faq-a{max-height:0; overflow:hidden; transition:max-height .5s var(--ease);}
+.faq-a p{padding-bottom:24px; color:var(--warm-grey); font-size:15px; line-height:1.7; max-width:640px;}
+
+/* ============ FOOTER ============ */
+footer{background:var(--charcoal); color:rgba(250,245,238,0.7); padding:70px 0 30px;}
+.footer-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(198,162,95,0.15);}
+.footer-brand .logo{color:var(--ivory); margin-bottom:14px;}
+.footer-brand p{font-size:13.5px; max-width:280px; line-height:1.6; color:rgba(250,245,238,0.55);}
+.footer-nav{display:flex; gap:60px; flex-wrap:wrap;}
+.footer-col h4{font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-400); margin-bottom:16px; font-family:var(--sans); font-weight:700;}
+.footer-col a, .footer-col span{display:block; font-size:14px; margin-bottom:10px; color:rgba(250,245,238,0.65);}
+.footer-bottom{padding-top:26px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:rgba(250,245,238,0.4);}
+
+/* ============ MOBILE STICKY CTA ============ */
+.mobile-cta-bar{
+  display:none; position:fixed; bottom:0; left:0; right:0; z-index:900; background:var(--plum-950);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom)); gap:10px;
+  box-shadow:0 -8px 30px rgba(0,0,0,0.2);
+}
+@media (max-width:768px){.mobile-cta-bar{display:flex;}}
+.mobile-cta-bar a{flex:1; text-align:center; padding:14px 0; border-radius:100px; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; min-height:48px; display:flex; align-items:center; justify-content:center;}
+.mobile-cta-bar .call{background:transparent; border:1px solid rgba(227,205,156,0.4); color:var(--gold-300);}
+.mobile-cta-bar .book{background:linear-gradient(120deg, var(--gold-400), var(--gold-500)); color:var(--plum-950);}
+
+/* ============ FLOATING CONTACT (desktop) ============ */
+.floating-contact{
+  position:fixed; right:28px; bottom:28px; z-index:900; display:flex; align-items:center; gap:10px;
+  background:var(--plum-900); color:var(--ivory); padding:14px 22px 14px 18px; border-radius:100px; box-shadow:var(--shadow-lift);
+  font-size:13px; font-weight:600; transition:transform .35s var(--ease);
+}
+.floating-contact:hover{transform:translateY(-3px);}
+@media (max-width:768px){.floating-contact{display:none;}}
+
+/* ============ MODAL ============ */
+#modal-overlay{
+  position:fixed; inset:0; z-index:2000; background:rgba(42,18,40,0.55); backdrop-filter:blur(4px);
+  display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .4s ease; padding:24px;
+}
+#modal-overlay.open{opacity:1; pointer-events:auto;}
+.modal-box{
+  background:var(--ivory); border-radius:22px; max-width:460px; width:100%; padding:44px; position:relative;
+  transform:translateY(20px) scale(0.97); transition:transform .4s var(--ease); box-shadow:var(--shadow-lift);
+}
+#modal-overlay.open .modal-box{transform:translateY(0) scale(1);}
+.modal-box .close{position:absolute; top:20px; right:24px; font-size:22px; color:var(--warm-grey);}
+.modal-box .eyebrow{margin-bottom:10px;}
+.modal-box h3{font-size:28px; color:var(--plum-900); margin-bottom:14px;}
+.modal-box p{color:var(--warm-grey); font-size:14.5px; line-height:1.7; margin-bottom:26px;}
+
+.hidden{display:none !important;}
+</style>
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div id="preloader" aria-hidden="true">
+  <div class="preload-mark">luxe<span>4</span>you</div>
+  <div class="preload-rule"></div>
+  <div class="preload-sub">Korean Skincare · Advanced Aesthetics</div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="site-header">
+  <div class="container">
+    <a href="#home" class="logo">luxe<span class="num">4</span>you</a>
+    <nav class="main-nav">
+      <a href="#home">Home</a>
+      <a href="#treatments">Treatments</a>
+      <a href="#korean-skin">Korean Skin</a>
+      <a href="#advanced-aesthetics">Advanced Aesthetics</a>
+      <a href="#story">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a href="#contact" class="btn btn-outline">Enquire</a>
+      <a href="tel:+447881748887" class="btn btn-gold">Book Your Treatment</a>
+      <button class="burger" id="burger-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE MENU ============ -->
+<div id="mobile-menu">
+  <button class="close-btn" id="close-menu">Close ✕</button>
+  <a href="#home">Home</a>
+  <a href="#treatments">Treatments</a>
+  <a href="#korean-skin">Korean Skin</a>
+  <a href="#advanced-aesthetics">Advanced Aesthetics</a>
+  <a href="#story">About</a>
+  <a href="#contact">Contact</a>
+  <a href="tel:+447881748887" class="btn btn-gold" style="margin-top:20px; font-family:var(--sans); font-size:12px;">Call 07881 748887</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-texture"></div>
+  <div class="container hero-inner">
+    <span class="eyebrow on-dark reveal" data-reveal>Korean Skincare · Advanced Aesthetics · Sheffield</span>
+    <h1 class="reveal" data-reveal style="transition-delay:.1s;">Your skin,<br>elevated.</h1>
+    <p class="body-text reveal" data-reveal style="transition-delay:.2s;">Discover personalised facial, skincare and aesthetic treatments at Luxe4you in Sheffield — advanced Korean skincare and aesthetic treatments designed to reveal healthier-looking, luminous skin.</p>
+    <div class="hero-ctas reveal" data-reveal style="transition-delay:.3s;">
+      <a href="tel:+447881748887" class="btn btn-gold">Book Your Treatment</a>
+      <a href="#treatments" class="btn btn-outline on-dark">Explore Treatments</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="line"></span> Scroll</div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<div class="trust-strip">
+  <div class="container">
+    <span class="item">Korean Skincare</span>
+    <span class="item">Advanced Aesthetics</span>
+    <span class="item">Medical-Grade Treatments</span>
+    <span class="item">Sheffield, S13</span>
+  </div>
+</div>
+
+<!-- ============ BRAND STORY ============ -->
+<section class="section" id="story">
+  <div class="container story">
+    <div class="story-media reveal" data-reveal>
+      <div class="grain"></div>
+      <div class="caption">Editorial imagery placeholder — Luxe4you treatment room</div>
+    </div>
+    <div class="reveal" data-reveal style="transition-delay:.15s;">
+      <span class="eyebrow">About Luxe4you</span>
+      <h2>Where Korean skincare meets advanced aesthetics.</h2>
+      <p>Luxe4you brings together advanced Korean skincare, facial treatments and aesthetic services in a personalised beauty experience in Sheffield.</p>
+      <p>From skin-focused facials to advanced aesthetic treatments, explore a range of options designed around individual skincare and aesthetic goals.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE LUXE4YOU EXPERIENCE ============ -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="experience-head reveal" data-reveal>
+      <span class="eyebrow on-dark">The Approach</span>
+      <h2>The Luxe4you Experience</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal" data-reveal>
+        <div class="num">01</div>
+        <h3>Skin</h3>
+        <p>Advanced Korean skincare and facial treatments, chosen around your skin's needs.</p>
+      </div>
+      <div class="pillar reveal" data-reveal style="transition-delay:.1s;">
+        <div class="num">02</div>
+        <h3>Aesthetics</h3>
+        <p>Advanced facial and body aesthetic options within a considered treatment plan.</p>
+      </div>
+      <div class="pillar reveal" data-reveal style="transition-delay:.2s;">
+        <div class="num">03</div>
+        <h3>Care</h3>
+        <p>A personalised approach to your treatment experience, from first enquiry onward.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TREATMENTS ============ -->
+<section class="section" id="treatments">
+  <div class="container">
+    <div class="treat-head reveal" data-reveal>
+      <span class="eyebrow">The Menu</span>
+      <h2 style="font-size:clamp(30px,4.4vw,48px); color:var(--plum-900); margin:14px 0;">Discover your treatment</h2>
+      <p style="color:var(--warm-grey); font-size:15.5px;">Explore facial, skincare, wellness and advanced aesthetic treatments available at Luxe4you.</p>
+    </div>
+
+    <div class="tabs reveal" data-reveal>
+      <button class="tab-btn active" data-tab="skin">Korean Skin &amp; Facials</button>
+      <button class="tab-btn" data-tab="vitamins">Vitamins &amp; Injections</button>
+      <button class="tab-btn" data-tab="body">Body Aesthetics</button>
+      <button class="tab-btn" data-tab="relax">Relaxation &amp; Prep</button>
+    </div>
+
+    <div id="korean-skin"></div>
+
+    <!-- SKIN & FACIALS -->
+    <div class="tab-panel active" id="panel-skin">
+      <div class="explorer reveal" data-reveal>
+        <div class="explorer-media"><span class="tag">Korean Skin &amp; Facials</span></div>
+        <div class="explorer-list">
+          <div class="treat-row" data-treatment="Facials" data-desc="A range of facial treatments tailored to your skin's condition and goals.">
+            <div><div class="t-name">Facials</div><div class="t-desc">Personalised facial treatments for skin health and appearance.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Dermaplaning" data-desc="A gentle exfoliation treatment for smoother-looking skin.">
+            <div><div class="t-name">Dermaplaning</div><div class="t-desc">Gentle exfoliation for a smoother skin surface.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Microneedling" data-desc="A skin treatment using fine needles to work with the skin's surface.">
+            <div><div class="t-name">Microneedling</div><div class="t-desc">A considered treatment for skin texture and quality.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="HydraFacial" data-desc="A multi-step hydrating facial treatment.">
+            <div><div class="t-name">HydraFacial</div><div class="t-desc">Cleansing, exfoliation and hydration in one treatment.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Carboxy" data-desc="A carboxytherapy facial treatment.">
+            <div><div class="t-name">Carboxy</div><div class="t-desc">A specialist facial treatment option at Luxe4you.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="VTOX Facial with LED" data-desc="A facial treatment combined with LED light.">
+            <div><div class="t-name">VTOX Facial with LED</div><div class="t-desc">Facial treatment paired with LED light therapy.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Salmon DNA Ampoule" data-desc="A specialist Korean skincare ampoule treatment.">
+            <div><div class="t-name">Salmon DNA Ampoule</div><div class="t-desc">A specialist Korean skincare treatment option.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Korean Glass Skin" data-desc="A treatment approach inspired by the Korean glass skin philosophy.">
+            <div><div class="t-name">Korean Glass Skin</div><div class="t-desc">Treatment focused on hydration and a luminous appearance.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Glutathione Facials" data-desc="A facial treatment incorporating glutathione.">
+            <div><div class="t-name">Glutathione Facials</div><div class="t-desc">A specialist facial treatment option.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Peeling" data-desc="A skin peel treatment for renewed skin texture.">
+            <div><div class="t-name">Peeling</div><div class="t-desc">Treatment designed to refresh skin texture.</div></div><span class="arrow">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VITAMINS -->
+    <div class="tab-panel" id="panel-vitamins">
+      <div class="explorer reveal" data-reveal>
+        <div class="explorer-media"><span class="tag">Vitamins &amp; Injections</span></div>
+        <div class="explorer-list">
+          <div class="treat-row" data-treatment="B12" data-desc="A B12 injection treatment. Please discuss suitability directly with Luxe4you.">
+            <div><div class="t-name">B12</div><div class="t-desc">Vitamin B12 injection treatment.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Biotin Shots" data-desc="A biotin injection treatment.">
+            <div><div class="t-name">Biotin Shots</div><div class="t-desc">Biotin injection treatment option.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Vitamin Shots" data-desc="General vitamin injection treatments.">
+            <div><div class="t-name">Vitamin Shots</div><div class="t-desc">A range of vitamin injection treatments.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Biotin Injections" data-desc="A biotin injection treatment.">
+            <div><div class="t-name">Biotin Injections</div><div class="t-desc">Biotin delivered by injection.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Vitamin D Shots" data-desc="A Vitamin D injection treatment.">
+            <div><div class="t-name">Vitamin D Shots</div><div class="t-desc">Vitamin D injection treatment option.</div></div><span class="arrow">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BODY AESTHETICS -->
+    <div class="tab-panel" id="panel-body">
+      <div class="explorer reveal" data-reveal>
+        <div class="explorer-media"><span class="tag">Body Aesthetics</span></div>
+        <div class="explorer-list">
+          <div class="treat-row" data-treatment="Fat-Dissolving Injections" data-desc="An injectable treatment designed to target localised fat. Results vary and are not guaranteed.">
+            <div><div class="t-name">Fat-Dissolving Injections</div><div class="t-desc">Injectable treatment for targeted areas.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Lemon Bottle Fat-Dissolving" data-desc="A fat-dissolving treatment using the Lemon Bottle formulation.">
+            <div><div class="t-name">Lemon Bottle Fat-Dissolving</div><div class="t-desc">A specific fat-dissolving treatment option.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Stubborn Fat Treatments" data-desc="Treatments aimed at areas of stubborn fat.">
+            <div><div class="t-name">Stubborn Fat Treatments</div><div class="t-desc">Treatment options for targeted areas.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Chin / Body Areas" data-desc="Treatment can be applied to the chin or various body areas — enquire for suitability.">
+            <div><div class="t-name">Chin / Body Areas</div><div class="t-desc">Treatment available for chin and body areas.</div></div><span class="arrow">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELAXATION -->
+    <div class="tab-panel" id="panel-relax">
+      <div class="explorer reveal" data-reveal>
+        <div class="explorer-media"><span class="tag">Relaxation &amp; Skin Preparation</span></div>
+        <div class="explorer-list">
+          <div class="treat-row" data-treatment="Massage" data-desc="A relaxing massage as part of your treatment.">
+            <div><div class="t-name">Massage</div><div class="t-desc">A calming addition to your treatment experience.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Steam" data-desc="Steam treatment to prepare and open the skin.">
+            <div><div class="t-name">Steam</div><div class="t-desc">Preparation step for a range of facials.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Deep Cleansing" data-desc="A thorough cleansing treatment.">
+            <div><div class="t-name">Deep Cleansing</div><div class="t-desc">Thorough cleansing as part of your facial.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Hot Towels" data-desc="Warm towel treatment for comfort and skin preparation.">
+            <div><div class="t-name">Hot Towels</div><div class="t-desc">A comforting, traditional preparation step.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Exfoliation" data-desc="Exfoliating treatment for smoother skin.">
+            <div><div class="t-name">Exfoliation</div><div class="t-desc">Removes surface build-up for smoother skin.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Extractions" data-desc="Manual extraction as part of a facial treatment.">
+            <div><div class="t-name">Extractions</div><div class="t-desc">Careful extraction as part of your facial.</div></div><span class="arrow">→</span>
+          </div>
+          <div class="treat-row" data-treatment="Masks" data-desc="Treatment masks suited to your skin's needs.">
+            <div><div class="t-name">Masks</div><div class="t-desc">Masks selected for your skin type and goals.</div></div><span class="arrow">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="pricing-box reveal" data-reveal>
+      <span class="eyebrow">Investment</span>
+      <h2>Your treatment, your experience.</h2>
+      <p>For current treatment pricing and availability, please contact Luxe4you directly.</p>
+      <a href="tel:+447881748887" class="btn btn-primary">Enquire Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KOREAN GLASS SKIN FEATURE (signature) ============ -->
+<section class="section">
+  <div class="container">
+    <div class="glass-feature reveal" data-reveal>
+      <span class="eyebrow on-dark">Signature Philosophy</span>
+      <h2>The Korean Glass Skin philosophy.</h2>
+      <p>Discover a skincare approach centred around beautifully cared-for, hydrated and luminous-looking skin.</p>
+      <div class="principles">
+        <span class="principle">Hydration</span>
+        <span class="principle">Glow</span>
+        <span class="principle">Skin Quality</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADVANCED AESTHETICS ============ -->
+<section class="section section-dark" id="advanced-aesthetics">
+  <div class="container aa-grid">
+    <div class="reveal" data-reveal>
+      <span class="eyebrow on-dark">Beyond Skincare</span>
+      <h2 style="font-size:clamp(30px,4.4vw,48px); margin:16px 0 24px;">Advanced aesthetics. Personalised to you.</h2>
+      <a href="#treatments" class="btn btn-gold">Explore Advanced Aesthetics</a>
+    </div>
+    <ul class="aa-list reveal" data-reveal style="transition-delay:.15s;">
+      <li>Advanced treatments across skin and body</li>
+      <li>Medical-grade treatment positioning</li>
+      <li>Facial aesthetics options</li>
+      <li>Body aesthetics options</li>
+      <li>Treatment plans built around you</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CONSULTATION CTA ============ -->
+<section class="section">
+  <div class="container consult reveal" data-reveal>
+    <span class="eyebrow">Start Here</span>
+    <h2>Not sure where to start?</h2>
+    <p>Speak with Luxe4you about your skincare or aesthetic goals and explore the treatment options available to you.</p>
+    <div class="ctas">
+      <a href="tel:+447881748887" class="btn btn-primary">Book Your Treatment</a>
+      <a href="tel:+447881748887" class="btn btn-outline">Call 07881 748887</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS GALLERY ============ -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="placeholder-block reveal" data-reveal>
+      <span class="mark">Authentic Treatment Results</span>
+      <h3>Client results gallery coming soon.</h3>
+      <p>Real treatment imagery will be added here once available.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="placeholder-block reveal" data-reveal>
+      <span class="mark">Client Experiences</span>
+      <h3>Authentic client experiences will be featured here.</h3>
+      <p>Verified reviews will be added as they become available.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY LUXE4YOU ============ -->
+<section class="section">
+  <div class="container why-grid">
+    <div class="reveal" data-reveal>
+      <span class="eyebrow">Why Luxe4you</span>
+      <div class="why-item">
+        <div class="row"><span class="num">01</span><h3>Korean Skincare Specialist</h3></div>
+        <p>Focused on advanced Korean skincare.</p>
+      </div>
+      <div class="why-item">
+        <div class="row"><span class="num">02</span><h3>Personalised Experience</h3></div>
+        <p>Treatment options designed around individual goals.</p>
+      </div>
+      <div class="why-item">
+        <div class="row"><span class="num">03</span><h3>Advanced Treatments</h3></div>
+        <p>A broad range of facial and aesthetic services.</p>
+      </div>
+      <div class="why-item">
+        <div class="row"><span class="num">04</span><h3>Premium Environment</h3></div>
+        <p>An elevated and welcoming treatment experience.</p>
+      </div>
+    </div>
+    <div class="why-media reveal" data-reveal style="transition-delay:.15s;"></div>
+  </div>
+</section>
+
+<!-- ============ CLIENT JOURNEY ============ -->
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="journey">
+      <div class="j-step reveal" data-reveal><span class="num">01</span><h3>Discover</h3><p>Explore the Luxe4you treatment menu.</p></div>
+      <div class="j-step reveal" data-reveal style="transition-delay:.1s;"><span class="num">02</span><h3>Enquire</h3><p>Contact the clinic about your goals.</p></div>
+      <div class="j-step reveal" data-reveal style="transition-delay:.2s;"><span class="num">03</span><h3>Choose</h3><p>Explore suitable treatment options.</p></div>
+      <div class="j-step reveal" data-reveal style="transition-delay:.3s;"><span class="num">04</span><h3>Experience</h3><p>Enjoy your Luxe4you treatment.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CONTACT ============ -->
+<section class="section section-dark final-contact" id="contact">
+  <div class="container">
+    <span class="eyebrow on-dark reveal" data-reveal>Luxe4you Sheffield</span>
+    <h2 class="reveal" data-reveal>Ready to elevate your skin?</h2>
+    <p class="reveal" data-reveal>Take the first step towards your Luxe4you experience.</p>
+    <div class="ctas reveal" data-reveal>
+      <a href="tel:+447881748887" class="btn btn-gold">Book Your Treatment</a>
+      <a href="tel:+447881748887" class="btn btn-outline on-dark">Call 07881 748887</a>
+    </div>
+    <div class="loc reveal" data-reveal>Sheffield, S13</div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section">
+  <div class="container" style="max-width:800px;">
+    <div style="text-align:center; margin-bottom:50px;" class="reveal" data-reveal>
+      <span class="eyebrow">Questions</span>
+      <h2 style="font-size:clamp(28px,4vw,42px); color:var(--plum-900); margin-top:14px;">Frequently Asked</h2>
+    </div>
+    <div class="reveal" data-reveal>
+      <div class="faq-item">
+        <button class="faq-q">What treatments does Luxe4you offer? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Luxe4you offers Korean skin &amp; facial treatments, vitamin and injection treatments, body aesthetics, and relaxation &amp; skin preparation treatments. See the treatment menu above for the full range.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Where is Luxe4you? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Luxe4you is located in Sheffield, S13.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How can I book? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Contact Luxe4you directly by phone or through the available enquiry option on this website.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How much do treatments cost? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Current pricing is available directly from Luxe4you — please get in touch to enquire.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Which treatment is right for me? <span class="plus">+</span></button>
+        <div class="faq-a"><p>We encourage you to contact Luxe4you to discuss your skincare or aesthetic goals so the right treatment options can be explored together.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="logo">luxe<span class="num" style="color:var(--gold-400);">4</span>you</a>
+        <p>Korean Skin Clinic Sheffield | Facials | Advanced Aesthetics</p>
+      </div>
+      <div class="footer-nav">
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="#home">Home</a>
+          <a href="#treatments">Treatments</a>
+          <a href="#korean-skin">Korean Skin</a>
+          <a href="#advanced-aesthetics">Advanced Aesthetics</a>
+          <a href="#story">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <span>Sheffield, S13</span>
+          <a href="tel:+447881748887">07881 748887</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Luxe4you. All rights reserved.</span>
+      <span>Site concept by design</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MOBILE STICKY CTA ============ -->
+<div class="mobile-cta-bar">
+  <a href="tel:+447881748887" class="call">Call</a>
+  <a href="tel:+447881748887" class="book">Book</a>
+</div>
+
+<!-- ============ FLOATING CONTACT (desktop) ============ -->
+<a href="tel:+447881748887" class="floating-contact">Call 07881 748887</a>
+
+<!-- ============ MODAL ============ -->
+<div id="modal-overlay">
+  <div class="modal-box">
+    <button class="close" id="modal-close">✕</button>
+    <span class="eyebrow" id="modal-eyebrow">Treatment</span>
+    <h3 id="modal-title">Treatment Name</h3>
+    <p id="modal-desc">Treatment description.</p>
+    <a href="tel:+447881748887" class="btn btn-primary">Enquire About This Treatment</a>
+  </div>
+</div>
+
+<script>
+// ===== Preloader =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('hide');
+  }, 1900);
+});
+// fallback in case load fires late
+setTimeout(() => { document.getElementById('preloader').classList.add('hide'); }, 3200);
+
+// ===== Header scroll state =====
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ===== Mobile menu =====
+const burger = document.getElementById('burger-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const closeMenu = document.getElementById('close-menu');
+burger.addEventListener('click', () => { mobileMenu.classList.add('open'); burger.setAttribute('aria-expanded','true'); });
+closeMenu.addEventListener('click', () => { mobileMenu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+// ===== Scroll reveal =====
+const revealEls = document.querySelectorAll('[data-reveal]');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => io.observe(el));
+
+// ===== Treatment tabs =====
+const tabBtns = document.querySelectorAll('.tab-btn');
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ===== FAQ accordion =====
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = null; });
+    if (!isOpen) { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+  });
+});
+
+// ===== Treatment detail modal =====
+const modalOverlay = document.getElementById('modal-overlay');
+const modalTitle = document.getElementById('modal-title');
+const modalDesc = document.getElementById('modal-desc');
+document.querySelectorAll('.treat-row').forEach(row => {
+  row.addEventListener('click', () => {
+    modalTitle.textContent = row.dataset.treatment;
+    modalDesc.textContent = row.dataset.desc;
+    modalOverlay.classList.add('open');
+  });
+});
+document.getElementById('modal-close').addEventListener('click', () => modalOverlay.classList.remove('open'));
+modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.classList.remove('open'); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modalOverlay.classList.remove('open'); });
+</script>
+</body>
+</html>
